@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f3ee">
+  <meta name="description" content="Kompres foto dan video langsung di HP: perkecil ukuran JPG, WebP, MP4, atau WebM tanpa upload ke server.">
+  <title>Kompres Foto &amp; Video — Offline, Tanpa Upload</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f2551f'/%3E%3Cstop offset='.5' stop-color='%23e53e66'/%3E%3Cstop offset='1' stop-color='%236247ea'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M23 13v10H13M41 13v10h10M23 51V41H13M41 51V41h10' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+/*__CSS__*/
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <span class="bg-glow bg-glow-a"></span>
+    <span class="bg-glow bg-glow-b"></span>
+    <span class="bg-grid"></span>
+  </div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="topbar-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 4v5H4"/>
+            <path d="M15 4v5h5"/>
+            <path d="M9 20v-5H4"/>
+            <path d="M15 20v-5h5"/>
+          </svg>
+        </span>
+        <div class="topbar-title">
+          <strong>Kompres</strong>
+          <span>Foto &amp; Video</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          Offline siap
+        </span>
+        <a class="topbar-link" href="https://panel-zayy.vercel.app" target="_blank" rel="noopener noreferrer">
+          <span>Panel Zayy</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7"/>
+            <path d="M8 7h9v9"/>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        100% offline &middot; tanpa upload
+      </p>
+      <h1 id="hero-title">Kompres <span>Foto &amp; Video</span> langsung di HP</h1>
+      <p class="tagline">Perkecil ukuran JPG, WebP, MP4, dan WebM tanpa mengirim file ke server. Cepat, privat, dan tetap jalan tanpa internet.</p>
+      <ul class="hero-points" aria-label="Keunggulan">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+          Tanpa upload
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+          Tanpa akun
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+          Gratis dipakai
+        </li>
+      </ul>
+    </section>
+
+    <main class="workspace">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Jenis media" data-active="foto">
+        <span class="tab-indicator" aria-hidden="true"></span>
+        <button type="button" class="tab" id="tab-foto" role="tab" aria-selected="true" aria-controls="panel-foto" data-tab="foto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4"/>
+            <circle cx="8.5" cy="8.5" r="1.6"/>
+            <path d="m21 15-4.5-4.5L6 21"/>
+          </svg>
+          <span>Foto</span>
+        </button>
+        <button type="button" class="tab" id="tab-video" role="tab" aria-selected="false" aria-controls="panel-video" data-tab="video" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m16 13 5.2 3.2a.6.6 0 0 0 .8-.5V8.3a.6.6 0 0 0-.8-.5L16 11"/>
+            <rect x="2" y="6" width="14" height="12" rx="3"/>
+          </svg>
+          <span>Video</span>
+        </button>
+      </div>
+
+      <!-- ================= FOTO ================= -->
+      <section class="panel" id="panel-foto" role="tabpanel" aria-labelledby="tab-foto">
+        <div class="panel-layout">
+          
+        <div class="panel-main">
+  <label class="dropzone" id="foto-drop">
+              <input class="sr-only" type="file" id="foto-input" accept="image/*" multiple>
+              <span class="drop-step">Langkah 1 &middot; Pilih file</span>
+              <span class="drop-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="4"/>
+                  <circle cx="8.5" cy="9.5" r="1.6"/>
+                  <path d="m21 15-4.5-4.5L6 20"/>
+                </svg>
+              </span>
+              <span class="drop-title">Tarik foto ke sini atau pilih dari HP</span>
+              <span class="drop-sub">JPG, PNG, WebP, HEIC &middot; bisa banyak file sekaligus</span>
+              <span class="drop-cta" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 16V5"/>
+                  <path d="m7.5 9.5 4.5-4.5 4.5 4.5"/>
+                  <path d="M5 19h14"/>
+                </svg>
+                <span>Pilih Foto</span>
+              </span>
+            </label>
+  <div class="actions">
+              <button type="button" class="btn primary" id="foto-go" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M13 2 4.5 13.5H11l-1 8.5 9-12h-6.5l.5-8Z"/>
+                </svg>
+                <span id="foto-go-label">Kompres Foto</span>
+              </button>
+              <button type="button" class="btn ghost" id="foto-clear" hidden>Bersihkan</button>
+            </div>
+
+            <div class="card summary" id="foto-summary" hidden>
+              <div class="summary-stats">
+                <div>
+                  <span class="summary-label">Sebelum</span>
+                  <strong id="foto-sum-orig">—</strong>
+                </div>
+                <div>
+                  <span class="summary-label">Sesudah</span>
+                  <strong id="foto-sum-new">—</strong>
+                </div>
+                <div class="summary-highlight-tile">
+                  <span class="summary-label">Hemat</span>
+                  <strong class="summary-highlight" id="foto-sum-save">—</strong>
+                </div>
+              </div>
+              <button type="button" class="btn primary wide" id="foto-zip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="5" rx="1.5"/>
+                  <path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/>
+                  <path d="M10 13h4"/>
+                </svg>
+                <span id="foto-zip-label">Unduh Semua (.zip)</span>
+              </button>
+            </div>
+        </div>
+
+            <div class="card settings" id="foto-settings">
+              <div class="card-head">
+                <span class="card-head-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 7h9M18 7h2M4 17h2M11 17h9"/>
+                    <circle cx="15.5" cy="7" r="2.2"/>
+                    <circle cx="8.5" cy="17" r="2.2"/>
+                  </svg>
+                </span>
+                <div class="card-head-text">
+                  <strong>Pengaturan foto</strong>
+                  <small>Format, kualitas, dan ukuran hasil</small>
+                </div>
+                <span class="step-chip">Langkah 2</span>
+              </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <label for="foto-quality">Kualitas</label>
+                  <output id="foto-quality-out" for="foto-quality">80%</output>
+                </div>
+                <input type="range" id="foto-quality" min="10" max="100" step="5" value="80">
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="foto-format">Format</label>
+                  <select id="foto-format">
+                    <option value="image/jpeg" selected>JPEG (kompatibel)</option>
+                    <option value="image/webp">WebP (lebih kecil)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="foto-resize">Resolusi maks</label>
+                  <select id="foto-resize">
+                    <option value="0">Asli</option>
+                    <option value="2560">2560 px</option>
+                    <option value="1920" selected>1920 px</option>
+                    <option value="1280">1280 px</option>
+                    <option value="1080">1080 px</option>
+                    <option value="720">720 px</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="foto-target">Target ukuran file (opsional)</label>
+                <div class="input-suffix">
+                  <input type="number" id="foto-target" inputmode="numeric" min="10" step="10" placeholder="Otomatis — sesuai kualitas">
+                  <span>KB</span>
+                </div>
+              </div>
+
+              <p class="hint">Metadata lokasi (EXIF) ikut terhapus. Kalau target diisi, kualitas dan resolusi diturunkan otomatis sampai ukuran cocok.</p>
+            </div>
+      </div>
+
+        <ul class="file-list" id="foto-list" aria-live="polite"></ul>
+      </section>
+
+      <!-- ================= VIDEO ================= -->
+      <section class="panel" id="panel-video" role="tabpanel" aria-labelledby="tab-video" hidden>
+        <div class="panel-layout">
+          
+        <div class="panel-main">
+  <label class="dropzone" id="video-drop">
+              <input class="sr-only" type="file" id="video-input" accept="video/*,.mkv,.mov,.m4v,.webm,.mp4,.3gp,.ts" multiple>
+              <span class="drop-step">Langkah 1 &middot; Pilih video</span>
+              <span class="drop-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m16 13 5.2 3.2a.6.6 0 0 0 .8-.5V8.3a.6.6 0 0 0-.8-.5L16 11"/>
+                  <rect x="2" y="6" width="14" height="12" rx="3"/>
+                </svg>
+              </span>
+              <span class="drop-title">Tarik video ke sini atau pilih dari HP</span>
+              <span class="drop-sub">MP4, MOV, WebM, MKV &middot; diproses lokal di HP</span>
+              <span class="drop-cta" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 16V5"/>
+                  <path d="m7.5 9.5 4.5-4.5 4.5 4.5"/>
+                  <path d="M5 19h14"/>
+                </svg>
+                <span>Pilih Video</span>
+              </span>
+            </label>
+  <div class="actions">
+              <button type="button" class="btn primary" id="video-go" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M13 2 4.5 13.5H11l-1 8.5 9-12h-6.5l.5-8Z"/>
+                </svg>
+                <span id="video-go-label">Kompres Video</span>
+              </button>
+              <button type="button" class="btn ghost" id="video-clear" hidden>Bersihkan</button>
+            </div>
+        </div>
+
+            <div class="card settings" id="video-settings">
+              <div class="card-head">
+                <span class="card-head-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 7h9M18 7h2M4 17h2M11 17h9"/>
+                    <circle cx="15.5" cy="7" r="2.2"/>
+                    <circle cx="8.5" cy="17" r="2.2"/>
+                  </svg>
+                </span>
+                <div class="card-head-text">
+                  <strong>Pengaturan video</strong>
+                  <small>Resolusi, kualitas, dan audio</small>
+                </div>
+                <span class="step-chip">Langkah 2</span>
+              </div>
+
+              <div class="field">
+                <label for="video-res">Resolusi</label>
+                <select id="video-res">
+                  <option value="original">Asli (tanpa ubah ukuran)</option>
+                  <option value="1080">1080p — Full HD</option>
+                  <option value="720" selected>720p — HD (rekomendasi)</option>
+                  <option value="480">480p — hemat</option>
+                  <option value="360">360p — sangat hemat</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <span class="field-label" id="video-quality-label">Kualitas video</span>
+                <div class="segmented-3" role="radiogroup" aria-labelledby="video-quality-label">
+                  <label>
+                    <input type="radio" name="video-quality" value="low">
+                    <span>Hemat</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="video-quality" value="medium" checked>
+                    <span>Seimbang</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="video-quality" value="high">
+                    <span>Tinggi</span>
+                  </label>
+                </div>
+                <p class="hint" id="video-quality-hint">Keseimbangan ukuran dan kualitas — pilihan aman.</p>
+              </div>
+
+              <label class="switch">
+                <input type="checkbox" id="video-audio" checked>
+                <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                <span class="switch-label">Sertakan audio</span>
+              </label>
+
+              <p class="capability" id="video-capability">Mendeteksi encoder video…</p>
+            </div>
+      </div>
+
+        <ul class="file-list" id="video-list" aria-live="polite"></ul>
+
+        <p class="hint note">Video panjang bisa memakan waktu beberapa menit. Biarkan layar menyala dan jangan tutup halaman.</p>
+      </section>
+    </main>
+
+    <section class="info" aria-labelledby="info-title">
+      <div class="section-head">
+        <p class="section-eyebrow">Kenapa Kompres?</p>
+        <h2 id="info-title">Diproses di perangkatmu, bukan di server</h2>
+        <p class="section-sub">Foto dan video diolah langsung di browser memakai Canvas dan WebCodecs. Tidak ada file yang diunggah, disimpan, atau dibagikan.</p>
+      </div>
+
+      <div class="info-grid">
+        <article class="info-card">
+          <span class="info-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3 5 6v5c0 4.5 2.9 8.2 7 10 4.1-1.8 7-5.5 7-10V6l-7-3Z"/>
+              <path d="m9 12 2.2 2.2L15.5 10"/>
+            </svg>
+          </span>
+          <h3>Privat sepenuhnya</h3>
+          <p>File tetap di HP kamu. Tidak ada upload, akun, atau pelacakan.</p>
+        </article>
+        <article class="info-card">
+          <span class="info-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2 4.5 13.5H11l-1 8.5 9-12h-6.5l.5-8Z"/>
+            </svg>
+          </span>
+          <h3>Cepat &amp; bisa offline</h3>
+          <p>Semua kode sudah ada di halaman ini. Tanpa antrean dan tanpa koneksi.</p>
+        </article>
+        <article class="info-card">
+          <span class="info-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 7h9M18 7h2M4 17h2M11 17h9"/>
+              <circle cx="15.5" cy="7" r="2.2"/>
+              <circle cx="8.5" cy="17" r="2.2"/>
+            </svg>
+          </span>
+          <h3>Kontrol penuh</h3>
+          <p>Atur format, kualitas, resolusi, hingga target ukuran file dalam KB.</p>
+        </article>
+      </div>
+
+      <div class="faq">
+        <h2 class="faq-title">Pertanyaan umum</h2>
+        <details>
+          <summary>Apakah file saya diunggah ke server?</summary>
+          <p>Tidak. Semua proses kompres berjalan di browser perangkatmu. Tidak ada file yang dikirim, disimpan, atau dibagikan ke mana pun.</p>
+        </details>
+        <details>
+          <summary>Format apa saja yang didukung?</summary>
+          <p>Untuk foto: JPG, PNG, WebP, dan HEIC dengan hasil JPEG atau WebP. Untuk video: MP4, MOV, WebM, dan MKV dengan hasil MP4 (H.264/AAC) atau WebM (VP9/VP8).</p>
+        </details>
+        <details>
+          <summary>Apakah kompres video butuh browser khusus?</summary>
+          <p>Kompres video memakai WebCodecs, jadi gunakan Chrome atau browser Android modern. Foto bisa diproses di hampir semua browser.</p>
+        </details>
+        <details>
+          <summary>Bisakah dipakai tanpa internet?</summary>
+          <p>Bisa. Semua kode sudah tertanam di halaman ini. Setelah halaman terbuka, internet bisa dimatikan dan kompres tetap berjalan normal.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="foot-row">
+        <span class="foot-chip">
+          <span class="foot-dot" aria-hidden="true"></span>
+          <span>Semua diproses di HP kamu &mdash; 0 file diunggah</span>
+        </span>
+        <a class="foot-link" href="https://panel-zayy.vercel.app" target="_blank" rel="noopener noreferrer">
+          <span>Dibuat oleh</span>
+          <strong>Panel Zayy</strong>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7"/>
+            <path d="M8 7h9v9"/>
+          </svg>
+        </a>
+      </div>
+      <p class="foot-copy">Kompres Foto &amp; Video &middot; alat offline gratis</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+/*__JS__*/
+  </script>
+</body>
+</html>
